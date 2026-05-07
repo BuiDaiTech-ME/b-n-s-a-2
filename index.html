@@ -1,0 +1,522 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Bùi Hữu Đại | Điện Công Nghiệp & Solar Hybrid</title>
+
+<style>
+:root{
+--primary:#0a3d62;
+--secondary:#e58e26;
+--green:#28a745;
+--zalo:#0084ff;
+--bg:#f4f7f9;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+line-height:1.6;
+padding-bottom:80px;
+color:#333;
+}
+
+header{
+background:linear-gradient(135deg,#0a3d62,#154d7a);
+color:white;
+text-align:center;
+padding:35px 18px;
+}
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+header p{
+margin:8px 0;
+}
+
+.container{
+max-width:720px;
+margin:auto;
+padding:15px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:14px;
+margin-bottom:18px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+h2{
+margin-top:0;
+color:#0a3d62;
+border-left:5px solid #e58e26;
+padding-left:10px;
+font-size:20px;
+}
+
+.service{
+background:#eef5fb;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+margin-bottom:12px;
+}
+
+input,select{
+width:100%;
+padding:14px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+margin:12px 0;
+}
+
+button{
+width:100%;
+background:#e58e26;
+color:white;
+border:none;
+padding:15px;
+font-size:16px;
+font-weight:bold;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:.9;
+}
+
+#result{
+display:none;
+background:#eaf8ef;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+}
+
+.btn{
+display:block;
+text-decoration:none;
+text-align:center;
+padding:16px;
+border-radius:10px;
+font-weight:bold;
+margin-top:12px;
+color:white;
+}
+
+.call{background:#28a745}
+.zalo{background:#0084ff}
+.pdf{background:#ff9800}
+
+footer{
+text-align:center;
+padding:20px;
+font-size:13px;
+color:#666;
+}
+
+.footer-nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+height:60px;
+z-index:1000;
+}
+
+.footer-nav a{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+font-weight:bold;
+color:white;
+}
+
+.hotline{
+background:#fff3cd;
+border-left:5px solid #e58e26;
+padding:12px;
+font-weight:bold;
+border-radius:8px;
+}
+
+.qr-box{
+text-align:center;
+margin-top:20px;
+}
+
+.qr-box img{
+width:140px;
+border-radius:10px;
+border:4px solid #eee;
+}
+
+.lang-box{
+position:fixed;
+top:10px;
+right:10px;
+z-index:9999;
+}
+
+.lang-box select{
+padding:8px;
+border-radius:8px;
+width:auto;
+margin:0;
+}
+
+.badge{
+display:inline-block;
+background:#28a745;
+color:white;
+padding:8px 14px;
+border-radius:20px;
+font-size:14px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lang-box">
+<select onchange="changeLang(this.value)">
+<option value="vi">🇻🇳 Tiếng Việt</option>
+<option value="en">🇬🇧 English</option>
+<option value="cn">🇨🇳 中文</option>
+</select>
+</div>
+
+<header>
+
+<h1 id="title">BÙI HỮU ĐẠI</h1>
+
+<p id="sub1">
+30 Năm Kinh Nghiệm Thi Công - Sửa Chữa Điện Công Nghiệp
+</p>
+
+<p id="sub2">
+Xử lý sự cố 24/7 • Điện nhà xưởng • Solar Hybrid
+</p>
+
+<div class="badge" id="badgeText">
+⚡ Kỹ sư điện công nghiệp & năng lượng mặt trời
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="box">
+<div class="hotline" id="hotlineText">
+☎ Hotline/Zalo: 0838.933.628
+</div>
+</div>
+
+<div class="box">
+<h2 id="serviceTitle">Dịch vụ chuyên môn</h2>
+
+<div class="service" id="s1">
+✔ Thi công trạm điện, tủ điện, hệ thống điện công nghiệp
+</div>
+
+<div class="service" id="s2">
+✔ Sửa chữa bảo trì dây chuyền sản xuất, xử lý sự cố điện khó
+</div>
+
+<div class="service" id="s3">
+✔ Dịch vụ sự cố điện nhà xưởng 24/7
+</div>
+
+<div class="service" id="s4">
+✔ Tư vấn điện mặt trời Hybrid có lưu trữ
+</div>
+
+</div>
+
+<div class="box">
+<h2 id="calcTitle">Nhập tiền điện nhận cấu hình đề xuất</h2>
+
+<input
+id="money"
+type="number"
+placeholder="Ví dụ 3000000">
+
+<select id="battery">
+<option value="0">Không dùng pin lưu trữ</option>
+<option value="5">Pin lưu trữ 5kWh</option>
+<option value="10">Pin lưu trữ 10kWh</option>
+<option value="15">Pin lưu trữ 15kWh</option>
+</select>
+
+<button onclick="calc()" id="btnCalc">
+TÍNH NGAY
+</button>
+
+<div id="result"></div>
+
+<div class="qr-box">
+<p><b>Quét QR để chat Zalo</b></p>
+<img id="qrImg">
+</div>
+
+</div>
+
+<div class="box gallery">
+<h2 id="projectTitle">Công trình thực tế</h2>
+
+<img src="https://i.postimg.cc/rDw94QGK/1.jpg">
+<img src="https://i.postimg.cc/HrktMB08/2.jpg">
+<img src="https://i.postimg.cc/K185TJ7g/3.jpg">
+
+<p style="font-weight:bold;color:#0a3d62;" id="projectText">
+Công trình thực tế trực tiếp thi công và xử lý kỹ thuật.
+</p>
+
+</div>
+
+<div class="box">
+<h2 id="supportTitle">Hỗ trợ kỹ thuật</h2>
+
+<p id="supportText">
+Có thể liên hệ trực tiếp khi hệ thống điện hoặc dây chuyền sản xuất gặp sự cố.
+</p>
+
+<a href="tel:+84838933628" class="btn call" id="callBtn">
+📞 Gọi trực tiếp: 0838.933.628
+</a>
+
+<a href="https://zalo.me/84838933628" target="_blank" class="btn zalo" id="zaloBtn">
+💬 Chat Zalo nhận báo giá
+</a>
+
+</div>
+
+</div>
+
+<footer>
+© Bui Dai Electrical & Solar | Hải Phòng
+</footer>
+
+<div class="footer-nav">
+
+<a href="tel:+84838933628"
+style="background:#28a745">
+GỌI
+</a>
+
+<a href="https://zalo.me/84838933628"
+target="_blank"
+style="background:#0084ff">
+ZALO
+</a>
+
+</div>
+
+<script>
+
+function calc(){
+
+let m=parseFloat(document.getElementById("money").value);
+let battery=parseFloat(document.getElementById("battery").value);
+
+if(m<=0 || isNaN(m)){
+alert("Vui lòng nhập tiền điện");
+return;
+}
+
+// Auto chốt gói
+let kw=0;
+let total=0;
+let batteryCost=0;
+
+if(m<=2000000){
+kw=3.5;
+}
+else if(m<=4000000){
+kw=6;
+}
+else if(m<=7000000){
+kw=10;
+}
+else{
+kw=(m/650000).toFixed(1);
+}
+
+// giá hệ chuẩn thực tế
+let solarCost=kw*11500000;
+
+// pin lưu trữ thực tế
+batteryCost=battery*3500000;
+
+// tổng đầu tư
+
+if(battery==0){
+ batteryCost=0;
+}
+
+ total=solarCost+batteryCost;
+
+let save=m*0.85;
+
+let remain=m-save;
+
+let payback=(total/save/12).toFixed(1);
+
+let profit=((save*12*25)-total).toFixed(0);
+
+// tạo tin nhắn zalo
+
+let msg='Chào anh Đại, tôi muốn tư vấn hệ '+kw+'kWp và pin '+battery+'kWh';
+
+let zaloLink='https://zalo.me/84838933628';
+
+// QR không lỗi
+let qr='https://quickchart.io/qr?text='+encodeURIComponent(zaloLink);
+
+document.getElementById('qrImg').src=qr;
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+
+"<b>⚡ Quy mô đề xuất:</b> "+kw+" kWp<br><br>"+
+
+"<b>🔋 Pin lưu trữ:</b> "+battery+" kWh<br><br>"+
+
+"<b>💰 Dự toán đầu tư:</b> "+
+Number(total).toLocaleString('vi-VN')+
+" VNĐ<br><br>"+
+
+"<b>💵 Tiết kiệm hàng tháng:</b> "+
+Number(save).toLocaleString('vi-VN')+
+" VNĐ<br><br>"+
+
+"<b>📉 Tiền điện còn lại:</b> "+
+Number(remain).toLocaleString('vi-VN')+
+" VNĐ<br><br>"+
+
+"<b>⏳ Hoàn vốn dự kiến:</b> "+
+payback+
+" năm<br><br>"+
+
+"<b>📈 Lợi nhuận 25 năm:</b> "+
+Number(profit).toLocaleString('vi-VN')+
+" VNĐ";
+}
+
+function changeLang(lang){
+
+const data={
+vi:{
+service:'Dịch vụ chuyên môn',
+calc:'Nhập tiền điện nhận cấu hình đề xuất',
+project:'Công trình thực tế',
+support:'Hỗ trợ kỹ thuật',
+button:'TÍNH NGAY',
+sub1:'30 Năm Kinh Nghiệm Thi Công - Sửa Chữa Điện Công Nghiệp',
+sub2:'Xử lý sự cố 24/7 • Điện nhà xưởng • Solar Hybrid',
+badge:'⚡ Kỹ sư điện công nghiệp & năng lượng mặt trời',
+service1:'✔ Thi công trạm điện, tủ điện, hệ thống điện công nghiệp',
+service2:'✔ Sửa chữa bảo trì dây chuyền sản xuất, xử lý sự cố điện khó',
+service3:'✔ Dịch vụ sự cố điện nhà xưởng 24/7',
+service4:'✔ Tư vấn điện mặt trời Hybrid có lưu trữ',
+hotline:'☎ Hotline/Zalo: 0838.933.628',
+projectText:'Công trình thực tế trực tiếp thi công và xử lý kỹ thuật.',
+supportText:'Có thể liên hệ trực tiếp khi hệ thống điện hoặc dây chuyền sản xuất gặp sự cố.',
+callBtn:'📞 Gọi trực tiếp: 0838.933.628',
+zaloBtn:'💬 Chat Zalo nhận báo giá'
+},
+en:{
+service:'Professional Services',
+calc:'Enter electricity bill for proposal',
+project:'Real Projects',
+support:'Technical Support',
+button:'CALCULATE NOW',
+sub1:'30 Years Experience in Industrial Electrical Systems',
+sub2:'24/7 Emergency Support • Factory Electrical • Solar Hybrid',
+badge:'⚡ Industrial Electrical & Solar Engineer',
+service1:'✔ Industrial electrical systems and substations',
+service2:'✔ Factory maintenance and troubleshooting',
+service3:'✔ 24/7 emergency factory electrical service',
+service4:'✔ Hybrid solar system consultation',
+hotline:'☎ Hotline/Zalo: 0838.933.628',
+projectText:'Real projects directly installed and handled by engineer Dai.',
+supportText:'Direct support when factory systems have electrical problems.',
+callBtn:'📞 Direct Call: 0838.933.628',
+zaloBtn:'💬 Chat via Zalo'
+},
+cn:{
+service:'专业服务',
+calc:'输入电费获取方案',
+project:'实际工程',
+support:'技术支持',
+button:'立即计算',
+sub1:'30年工业电气施工维修经验',
+sub2:'24小时故障处理 • 工厂电气 • 混合太阳能',
+badge:'⚡ 工业电气与太阳能工程师',
+service1:'✔ 工业电气系统与变电站施工',
+service2:'✔ 工厂维修与故障处理',
+service3:'✔ 24小时工厂电气故障服务',
+service4:'✔ 混合太阳能系统咨询',
+hotline:'☎ 热线/Zalo: 0838.933.628',
+projectText:'由大工程师亲自施工和处理的真实项目。',
+supportText:'工厂电气故障时可直接联系支持。',
+callBtn:'📞 直接拨打: 0838.933.628',
+zaloBtn:'💬 Zalo 联系'
+}
+};
+
+let t=data[lang];
+
+document.getElementById('serviceTitle').innerText=t.service;
+document.getElementById('calcTitle').innerText=t.calc;
+document.getElementById('projectTitle').innerText=t.project;
+document.getElementById('supportTitle').innerText=t.support;
+document.getElementById('btnCalc').innerText=t.button;
+
+document.getElementById('sub1').innerText=t.sub1;
+document.getElementById('sub2').innerText=t.sub2;
+document.getElementById('badgeText').innerText=t.badge;
+document.getElementById('s1').innerText=t.service1;
+document.getElementById('s2').innerText=t.service2;
+document.getElementById('s3').innerText=t.service3;
+document.getElementById('s4').innerText=t.service4;
+document.getElementById('hotlineText').innerText=t.hotline;
+document.getElementById('projectText').innerText=t.projectText;
+document.getElementById('supportText').innerText=t.supportText;
+document.getElementById('callBtn').innerText=t.callBtn;
+document.getElementById('zaloBtn').innerText=t.zaloBtn;
+}
+
+window.onload=function(){
+let qr='https://quickchart.io/qr?text=https://zalo.me/84838933628';
+document.getElementById('qrImg').src=qr;
+}
+
+</script>
+
+</body>
+</html>
+```
